@@ -1,0 +1,17 @@
+name: Build Ground Station
+on: [push, workflow_dispatch]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: 7z x -y groundstation.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pywebview pyinstaller
+      - run: pyinstaller --onefile --windowed --name LumiCar --add-data "lumicar.html;." app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LumiCar-exe
+          path: dist/LumiCar.exe
